@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIII English – Unit 1: The Nose Jewel | Slip Tests</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:#0d1b2e;color:#f0e8d0;min-height:100vh;}
+.hero{background:linear-gradient(135deg,#1B2A4A 0%,#0d1b2e 60%,#1B2A4A 100%);border-bottom:3px solid #C9A227;padding:24px 20px 20px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,162,39,0.15) 0%,transparent 70%);pointer-events:none;}
+.hero-badge{display:inline-block;background:#C9A227;color:#1B2A4A;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:3px 12px;border-radius:20px;margin-bottom:8px;}
+.hero h1{font-family:'Cinzel',serif;font-size:clamp(16px,4vw,28px);color:#C9A227;line-height:1.2;margin-bottom:4px;}
+.hero p{color:#b0c4de;font-size:12px;}
+#home-screen{max-width:860px;margin:0 auto;padding:28px 16px 50px;}
+.home-title{font-family:'Cinzel',serif;font-size:16px;color:#C9A227;text-align:center;margin-bottom:6px;}
+.home-sub{text-align:center;color:#7a9bbf;font-size:12px;margin-bottom:24px;}
+.section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.sec-card{background:linear-gradient(135deg,rgba(27,42,74,0.95),rgba(13,27,46,0.98));border:1.5px solid rgba(201,162,39,0.25);border-radius:16px;padding:20px 18px;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden;}
+.sec-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#C9A227;border-radius:4px 0 0 4px;opacity:0.5;transition:opacity 0.2s;}
+.sec-card:hover{border-color:rgba(201,162,39,0.6);box-shadow:0 8px 28px rgba(201,162,39,0.15);transform:translateY(-2px);}
+.sec-card:hover::before{opacity:1;}
+.sec-card-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.sec-icon{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#C9A227,#f0c84a);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 4px 14px rgba(201,162,39,0.3);}
+.sec-label{font-family:'Cinzel',serif;font-size:13px;color:#C9A227;line-height:1.3;}
+.sec-desc{font-size:11px;color:#7a9bbf;margin-top:2px;}
+.sec-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.meta-pill{background:rgba(201,162,39,0.1);border:1px solid rgba(201,162,39,0.25);border-radius:12px;font-size:10px;font-weight:700;color:#C9A227;padding:2px 10px;}
+.start-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:rgba(201,162,39,0.4);transition:all 0.2s;}
+.sec-card:hover .start-arrow{color:#C9A227;right:12px;}
+#quiz-screen{display:none;}
+.quiz-header{background:#1B2A4A;border-bottom:2px solid rgba(201,162,39,0.3);padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:100;}
+.back-btn{background:none;border:1.5px solid rgba(201,162,39,0.4);border-radius:8px;color:#C9A227;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;padding:6px 12px;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
+.back-btn:hover{background:rgba(201,162,39,0.1);}
+.qh-title{font-family:'Cinzel',serif;font-size:13px;color:#C9A227;flex:1;}
+.qh-score-val{font-size:20px;font-weight:800;color:#C9A227;}
+.qh-answered{font-size:11px;color:#7a9bbf;}
+.progress-wrap{width:100%;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#C9A227,#f0c84a);border-radius:3px;width:0%;transition:width 0.4s;}
+.student-bar{background:rgba(27,42,74,0.6);border-bottom:1px solid rgba(201,162,39,0.15);padding:12px 20px;}
+.student-form{display:flex;flex-wrap:wrap;gap:8px;max-width:860px;margin:0 auto;}
+.student-form input{background:rgba(255,255,255,0.07);border:1.5px solid rgba(201,162,39,0.3);border-radius:8px;color:#f0e8d0;font-family:'Nunito',sans-serif;font-size:12px;padding:7px 12px;flex:1 1 130px;outline:none;transition:border-color 0.2s;}
+.student-form input::placeholder{color:rgba(240,232,208,0.35);}
+.student-form input:focus{border-color:#C9A227;}
+.quiz-wrap{max-width:820px;margin:0 auto;padding:20px 16px 50px;}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.section-icon{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#C9A227,#f0c84a);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.section-info h2{font-family:'Cinzel',serif;font-size:14px;color:#C9A227;}
+.section-info p{font-size:11px;color:#7a9bbf;margin-top:2px;}
+.q-card{background:linear-gradient(135deg,rgba(27,42,74,0.9),rgba(13,27,46,0.95));border:1.5px solid rgba(201,162,39,0.2);border-radius:14px;padding:16px 18px;margin-bottom:12px;position:relative;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s;}
+.q-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#C9A227;border-radius:4px 0 0 4px;opacity:0.35;transition:opacity 0.3s;}
+.q-card.answered::before{opacity:1;}
+.q-card.correct{border-color:rgba(72,199,116,0.5);box-shadow:0 0 16px rgba(72,199,116,0.1);}
+.q-card.wrong{border-color:rgba(255,99,99,0.5);box-shadow:0 0 16px rgba(255,99,99,0.1);}
+.q-num{font-size:10px;font-weight:800;color:#C9A227;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+.q-text{font-size:14px;font-weight:700;color:#f0e8d0;line-height:1.5;margin-bottom:12px;}
+.q-text em{color:#f0c84a;font-style:normal;font-weight:800;}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+@media(max-width:480px){.options{grid-template-columns:1fr;}}
+.opt-btn{background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;color:#e0d8c8;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;padding:9px 12px;cursor:pointer;text-align:left;transition:all 0.2s;display:flex;align-items:center;gap:9px;}
+.opt-btn:hover:not(:disabled){background:rgba(201,162,39,0.12);border-color:rgba(201,162,39,0.5);color:#f0e8d0;}
+.opt-label{width:22px;height:22px;border-radius:50%;background:rgba(201,162,39,0.12);border:1.5px solid rgba(201,162,39,0.35);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#C9A227;flex-shrink:0;}
+.opt-btn.correct-ans{background:rgba(72,199,116,0.15)!important;border-color:#48c774!important;color:#48c774!important;}
+.opt-btn.correct-ans .opt-label{background:#48c774;color:#fff;border-color:#48c774;}
+.opt-btn.wrong-ans{background:rgba(255,99,99,0.15)!important;border-color:#ff6363!important;color:#ff6363!important;}
+.opt-btn.wrong-ans .opt-label{background:#ff6363;color:#fff;border-color:#ff6363;}
+.opt-btn:disabled{cursor:default;}
+.fib-wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.fib-input{background:rgba(255,255,255,0.07);border:1.5px solid rgba(201,162,39,0.3);border-radius:8px;color:#f0e8d0;font-family:'Nunito',sans-serif;font-size:13px;padding:8px 12px;flex:1 1 170px;outline:none;transition:border-color 0.2s;}
+.fib-input:focus{border-color:#C9A227;}
+.fib-input.correct-input{border-color:#48c774;background:rgba(72,199,116,0.1);color:#48c774;}
+.fib-input.wrong-input{border-color:#ff6363;background:rgba(255,99,99,0.1);color:#ff6363;}
+.fib-hint{font-size:11px;color:#48c774;margin-top:5px;display:none;}
+.fib-hint.show{display:block;}
+.check-btn{background:rgba(201,162,39,0.15);border:1.5px solid rgba(201,162,39,0.4);border-radius:8px;color:#C9A227;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;padding:8px 14px;cursor:pointer;transition:all 0.2s;flex-shrink:0;}
+.check-btn:hover:not(:disabled){background:rgba(201,162,39,0.25);}
+.check-btn:disabled{opacity:0.5;cursor:default;}
+.tf-wrap{display:flex;gap:10px;}
+.tf-btn{flex:1;padding:10px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);color:#e0d8c8;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.tf-btn:hover:not(:disabled){background:rgba(201,162,39,0.12);border-color:rgba(201,162,39,0.5);}
+.tf-btn.correct-ans{background:rgba(72,199,116,0.18)!important;border-color:#48c774!important;color:#48c774!important;}
+.tf-btn.wrong-ans{background:rgba(255,99,99,0.18)!important;border-color:#ff6363!important;color:#ff6363!important;}
+.tf-btn:disabled{cursor:default;}
+.feedback-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;display:inline-block;margin-top:8px;}
+.feedback-tag.ok{background:rgba(72,199,116,0.2);color:#48c774;border:1px solid rgba(72,199,116,0.4);}
+.feedback-tag.no{background:rgba(255,99,99,0.2);color:#ff6363;border:1px solid rgba(255,99,99,0.4);}
+.submit-zone{text-align:center;margin-top:32px;padding:26px 20px;background:linear-gradient(135deg,rgba(27,42,74,0.8),rgba(13,27,46,0.9));border:1.5px solid rgba(201,162,39,0.3);border-radius:16px;}
+.submit-zone p{color:#7a9bbf;font-size:12px;margin-bottom:14px;}
+.btn-submit{background:linear-gradient(135deg,#C9A227,#f0c84a);border:none;border-radius:12px;color:#1B2A4A;font-family:'Cinzel',serif;font-size:15px;font-weight:700;padding:13px 36px;cursor:pointer;box-shadow:0 6px 22px rgba(201,162,39,0.4);transition:transform 0.2s,box-shadow 0.2s;letter-spacing:1px;display:inline-flex;align-items:center;gap:8px;}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,162,39,0.5);}
+.result-panel{display:none;background:linear-gradient(135deg,#1B2A4A,#0d1b2e);border:2px solid #C9A227;border-radius:20px;padding:28px 22px;text-align:center;margin-top:26px;}
+.result-panel.show{display:block;}
+.result-emoji{font-size:52px;margin-bottom:8px;}
+.result-title{font-family:'Cinzel',serif;font-size:20px;color:#C9A227;margin-bottom:6px;}
+.result-score-big{font-size:48px;font-weight:800;color:#f0e8d0;line-height:1;}
+.result-score-big span{font-size:20px;color:#7a9bbf;}
+.result-grade{display:inline-block;margin:12px auto 18px;padding:5px 20px;border-radius:20px;font-weight:800;font-size:14px;letter-spacing:1px;}
+.grade-s{background:rgba(201,162,39,0.25);color:#C9A227;border:1.5px solid #C9A227;}
+.grade-a{background:rgba(72,199,116,0.2);color:#48c774;border:1.5px solid #48c774;}
+.grade-b{background:rgba(100,149,237,0.2);color:#6495ed;border:1.5px solid #6495ed;}
+.grade-c{background:rgba(255,165,0,0.2);color:orange;border:1.5px solid orange;}
+.grade-f{background:rgba(255,99,99,0.2);color:#ff6363;border:1.5px solid #ff6363;}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+.btn-pdf{background:#1B2A4A;border:2px solid #C9A227;border-radius:12px;color:#C9A227;font-family:'Cinzel',serif;font-size:13px;font-weight:700;padding:11px 26px;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:7px;}
+.btn-pdf:hover{background:#C9A227;color:#1B2A4A;}
+.btn-home{background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.15);border-radius:12px;color:#b0c4de;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;padding:11px 22px;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:7px;}
+.btn-home:hover{background:rgba(255,255,255,0.1);color:#f0e8d0;}
+.wrong-list{text-align:left;margin-top:18px;}
+.wrong-list h3{font-family:'Cinzel',serif;font-size:13px;color:#ff9999;margin-bottom:10px;text-align:center;}
+.wrong-item{background:rgba(255,99,99,0.07);border:1px solid rgba(255,99,99,0.2);border-radius:8px;padding:10px 12px;margin-bottom:8px;}
+.wrong-item .wi-q{font-size:12px;color:#e0d8c8;margin-bottom:4px;}
+.wrong-item .wi-ans{font-size:11px;color:#48c774;font-weight:700;}
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;}
+.footer{text-align:center;padding:18px;color:rgba(176,196,222,0.45);font-size:11px;border-top:1px solid rgba(201,162,39,0.12);margin-top:16px;}
+.footer span{color:rgba(201,162,39,0.55);}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="hero">
+  <div class="hero-badge">Tamil Nadu State Board | Class VIII English</div>
+  <h1>Unit 1: The Nose Jewel — Slip Tests</h1>
+  <p>8 Section-wise Slip Tests &nbsp;|&nbsp; Select a section to begin</p>
+</div>
+<div id="home-screen">
+  <div style="height:22px;"></div>
+  <div class="home-title">Choose Your Slip Test</div>
+  <div class="home-sub">Each section is a separate slip test. Submit to get your score and detailed PDF report.</div>
+  <div class="section-grid" id="section-grid"></div>
+</div>
+<div id="quiz-screen">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">&#8592; Sections</button>
+    <div class="qh-title" id="qh-title">Section I</div>
+    <div>
+      <div class="qh-score-val" id="qh-score">0</div>
+      <div class="qh-answered" id="qh-answered">0 answered</div>
+    </div>
+  </div>
+  <div style="padding:6px 20px;background:#1B2A4A;">
+    <div class="progress-wrap"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+  <div class="student-bar">
+    <div class="student-form">
+      <input type="text" id="stu-name" placeholder="Student Name" />
+      <input type="text" id="stu-school" placeholder="School Name" />
+      <input type="text" id="stu-class" placeholder="Class &amp; Section" value="VIII" />
+      <input type="text" id="stu-roll" placeholder="Roll No." />
+    </div>
+  </div>
+  <div class="quiz-wrap">
+    <div class="section-head">
+      <div class="section-icon" id="active-sec-icon">&#x1F4DD;</div>
+      <div class="section-info">
+        <h2 id="active-sec-title">Section I</h2>
+        <p id="active-sec-sub">5 questions | 5 marks</p>
+      </div>
+    </div>
+    <div id="q-container"></div>
+    <div class="submit-zone">
+      <p>Answer all questions before submitting. A detailed PDF report will be generated.</p>
+      <button class="btn-submit" onclick="submitSection()">&#x1F3C6; Submit &amp; Get Report</button>
+    </div>
+    <div class="result-panel" id="result-panel">
+      <div class="result-emoji" id="res-emoji">&#x1F389;</div>
+      <div class="result-title" id="res-title">Well Done!</div>
+      <div class="result-score-big" id="res-score">5 <span>/ 5</span></div>
+      <div class="result-grade" id="res-grade">Grade S</div>
+      <div class="wrong-list" id="wrong-list"></div>
+      <div class="btn-row">
+        <button class="btn-pdf" onclick="downloadPDF()">&#x1F4C4; Download Detailed PDF</button>
+        <button class="btn-home" onclick="goHome()">&#x1F3E0; Back to Sections</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>English Teachers Hub — Theni</span> &nbsp;|&nbsp;
+    T.S. Ramachandran, ELT, GHSS Erasakkanayakanur, Theni District
+  </div>
+</div>
+
+<script>
+const SECTIONS=[
+  {id:'sec1',icon:'&#x1F4DD;',title:'Section I — Synonyms',sub:'Choose the correct synonym',marks:5,type:'mcq',
+   questions:[
+    {q:"Nice fun <em>indeed</em>.",opts:["in fact","doubtedly","fine","never"],ans:0},
+    {q:"The poor woman is in a <em>panic</em>.",opts:["fear","crash","grid","joy"],ans:0},
+    {q:"The mother <em>consoled</em> her little girl.",opts:["pretended","comforted","left","punished"],ans:1},
+    {q:"You are always <em>self-centred</em>.",opts:["egoistic","generous","heroic","friendly"],ans:0},
+    {q:"What is the secret you are <em>whispering</em>?",opts:["rumour","murmur","louder","singing"],ans:1}
+  ]},
+  {id:'sec2',icon:'&#x1F504;',title:'Section II — Antonyms',sub:'Choose the correct antonym',marks:5,type:'mcq',
+   questions:[
+    {q:"Antonym of <em>Delight</em>",opts:["happiness","joy","sorrow","pleasure"],ans:2},
+    {q:"Antonym of <em>Disgrace</em>",opts:["insult","honour","shame","blame"],ans:1},
+    {q:"Antonym of <em>Careless</em>",opts:["lazy","careful","foolish","rough"],ans:1},
+    {q:"Antonym of <em>Secret</em>",opts:["hidden","private","public","unknown"],ans:2},
+    {q:"Antonym of <em>Confine</em>",opts:["free","lock","close","trap"],ans:0}
+  ]},
+  {id:'sec3',icon:'&#x270F;',title:'Section III — Fill in the Blanks',sub:'Type the correct answer',marks:5,type:'fib',
+   questions:[
+    {q:"The sparrows built their nests in the ________ of Ramayya's house.",ans:["roof","roof of ramayya's house","the roof"],hint:"Answer: Roof (of Ramayya's house)"},
+    {q:"The diamond jewel was lying in the ________.",ans:["muck heap","muck","heap"],hint:"Answer: Muck heap"},
+    {q:"The diamond jewel belonged to ________.",ans:["meenakshi ammal","meenakshi"],hint:"Answer: Meenakshi Ammal"},
+    {q:"________ was the servant maid of Meenakshi Ammal.",ans:["kuppayi"],hint:"Answer: Kuppayi"},
+    {q:"Ramayya and his wife lived with the fear of ________.",ans:["being caught","arrest","police","the police","being arrested"],hint:"Answer: Being caught / Arrest"}
+  ]},
+  {id:'sec4',icon:'&#x2705;',title:'Section IV — True or False',sub:'Choose True or False',marks:5,type:'tf',
+   questions:[
+    {q:"Two sparrows built a nest on a tree top.",ans:false},
+    {q:"Kuppayi swept out the diamond jewel.",ans:true},
+    {q:"Ramayya gave the diamond jewel to the magistrate.",ans:false},
+    {q:"Ramayya's wife put the stud away in her box.",ans:true},
+    {q:"The police searched Ramayya's home.",ans:false}
+  ]},
+  {id:'sec5',icon:'&#x1F50A;',title:'Section V — Homophones',sub:'Choose the correct homophone',marks:10,type:'mcq',
+   questions:[
+    {q:"I am not ________ to drink soda.",opts:["aloud","allowed","allow","aloudly"],ans:1},
+    {q:"The wind ________ the leaves.",opts:["blue","blew","blow","bloom"],ans:1},
+    {q:"I will ________ my friend.",opts:["meat","meet","mete","met"],ans:1},
+    {q:"He will play the ________ in the second play.",opts:["role","roll","rule","row"],ans:0},
+    {q:"I have ________ the movie already.",opts:["scene","seen","sea","seeing"],ans:1},
+    {q:"Every morning my father likes to look at the ________ on the grass.",opts:["due","dew","do","duo"],ans:1},
+    {q:"Chennai is the ________ of Tamil Nadu.",opts:["capitol","capital","captain","capitalise"],ans:1},
+    {q:"I was very ________ last weekend as my friends went to the village without informing me.",opts:["board","bored","bore","boarding"],ans:1},
+    {q:"The cat caught the ________ of a mouse.",opts:["cent","scent","sent","seat"],ans:1},
+    {q:"The ________ rises in the east.",opts:["son","sun","soon","sung"],ans:1}
+  ]},
+  {id:'sec6',icon:'&#x1F4D6;',title:'Section VI — Meanings',sub:'Choose the correct meaning',marks:14,type:'mcq',
+   questions:[
+    {q:"Meaning of <em>Spot</em>",opts:["place","mark","room","land"],ans:0},
+    {q:"Meaning of <em>Concern</em>",opts:["affect","fear","carelessness","help"],ans:0},
+    {q:"Meaning of <em>Stud</em>",opts:["jewel","ring","chain","coin"],ans:0},
+    {q:"Meaning of <em>Dropped</em>",opts:["let fall","lifted","carried","held"],ans:0},
+    {q:"Meaning of <em>In search of</em>",opts:["to find out","to lose","to hide","to leave"],ans:0},
+    {q:"Meaning of <em>Delight</em>",opts:["happiness","sorrow","anger","fear"],ans:0},
+    {q:"Meaning of <em>Disgrace</em>",opts:["dishonour","honour","pride","respect"],ans:0},
+    {q:"Meaning of <em>Ignorant</em>",opts:["uninformed","clever","educated","talented"],ans:0},
+    {q:"Meaning of <em>Rage</em>",opts:["anger","joy","kindness","peace"],ans:0},
+    {q:"Meaning of <em>Whispering</em>",opts:["murmuring","shouting","crying","singing"],ans:0},
+    {q:"Meaning of <em>Suspected</em>",opts:["questionable","confirmed","proved","trusted"],ans:0},
+    {q:"Meaning of <em>Severe</em>",opts:["great","small","little","weak"],ans:0},
+    {q:"Meaning of <em>Scared</em>",opts:["afraid","happy","brave","calm"],ans:0},
+    {q:"Meaning of <em>Panic</em>",opts:["fear","joy","laughter","comfort"],ans:0}
+  ]},
+  {id:'sec7',icon:'&#x2194;',title:'Section VII — Opposites',sub:'Choose the correct opposite',marks:14,type:'mcq',
+   questions:[
+    {q:"Opposite of <em>Disdain</em>",opts:["respect","insult","shame","dislike"],ans:0},
+    {q:"Opposite of <em>Noticed</em>",opts:["unseen","unnoticed","hidden","forgot"],ans:1},
+    {q:"Opposite of <em>Dropped</em>",opts:["picked up","thrown","pushed","fell"],ans:0},
+    {q:"Opposite of <em>Angrily</em>",opts:["calmly","loudly","sadly","quickly"],ans:0},
+    {q:"Opposite of <em>Delight</em>",opts:["sadness","pleasure","joy","happiness"],ans:0},
+    {q:"Opposite of <em>Careless</em>",opts:["careful","rough","lazy","foolish"],ans:0},
+    {q:"Opposite of <em>Ignorant</em>",opts:["knowledgeable","dull","weak","silent"],ans:0},
+    {q:"Opposite of <em>Console</em>",opts:["irritate","comfort","support","help"],ans:0},
+    {q:"Opposite of <em>Whispering</em>",opts:["shouting","speaking","murmuring","talking"],ans:0},
+    {q:"Opposite of <em>Severe</em>",opts:["mild","strong","hard","serious"],ans:0},
+    {q:"Opposite of <em>Confined</em>",opts:["extended","closed","trapped","locked"],ans:0},
+    {q:"Opposite of <em>Panic</em>",opts:["calmness","fear","anxiety","tension"],ans:0},
+    {q:"Opposite of <em>Cruel</em>",opts:["kind","rude","harsh","strict"],ans:0},
+    {q:"Opposite of <em>Greedy</em>",opts:["satisfied","selfish","hungry","rich"],ans:0}
+  ]},
+  {id:'sec8',icon:'&#x1F521;',title:'Section VIII — Abbreviations',sub:'Choose the correct expansion',marks:13,type:'mcq',
+   questions:[
+    {q:"ECG stands for —",opts:["Electro Cardiogram","Electric Card Group","Electronic Card Game","Electro Card Guide"],ans:0},
+    {q:"ILO stands for —",opts:["International Labour Organisation","Indian Labour Office","International Legal Office","Indian Labour Organisation"],ans:0},
+    {q:"SCERT stands for —",opts:["State Council of Education Research and Training","School Council for Education and Research Training","State Centre of Education and Research Team","State Council for Educational Rights and Training"],ans:0},
+    {q:"IIT stands for —",opts:["Indian Institute of Technology","Indian Institute of Teachers","International Institute of Technology","Indian Information Technology"],ans:0},
+    {q:"ISRO stands for —",opts:["Indian Space Research Organisation","Indian Satellite Research Office","International Space Research Organisation","Indian Scientific Research Office"],ans:0},
+    {q:"FIR stands for —",opts:["First Information Report","First Investigation Record","Final Information Report","First Inquiry Record"],ans:0},
+    {q:"UNESCO stands for —",opts:["United Nations Educational Scientific and Cultural Organisation","United Nations Education Council","Universal Education Organisation","United Nations Science Council"],ans:0},
+    {q:"UNICEF stands for —",opts:["United Nations International Childrens Emergency Fund","United Nations Child Education Foundation","Universal Childrens Emergency Fund","United Nations International Child Foundation"],ans:0},
+    {q:"NASA stands for —",opts:["National Aeronautics and Space Administration","National Air and Space Agency","National Aeroplane Science Association","National Aerospace Society of America"],ans:0},
+    {q:"AIDS stands for —",opts:["Acquired Immuno Deficiency Syndrome","Acute Immune Disease Syndrome","Artificial Immune Deficiency System","Advanced Immune Disease Syndrome"],ans:0},
+    {q:"ADHD stands for —",opts:["Attention Deficit Hyperactivity Disorder","Attention Disorder Hyper Development","Advanced Hyperactivity Disorder","Attention Deficiency Health Disorder"],ans:0},
+    {q:"UFO stands for —",opts:["Unidentified Flying Object","Universal Flying Object","Unknown Flight Object","United Flying Organisation"],ans:0},
+    {q:"FAQ stands for —",opts:["Frequently Asked Questions","Frequently Answered Questions","Fast Asked Questions","Frequently Available Questions"],ans:0}
+  ]}
+];
+
+const LABELS=['A','B','C','D'];
+let activeSection=null, state={};
+
+function buildHome(){
+  const grid=document.getElementById('section-grid');
+  grid.innerHTML='';
+  SECTIONS.forEach(sec=>{
+    grid.innerHTML+=
+      '<div class="sec-card" onclick="startSection(\''+sec.id+'\')">'+
+      '<div class="sec-card-top"><div class="sec-icon">'+sec.icon+'</div>'+
+      '<div><div class="sec-label">'+sec.title+'</div><div class="sec-desc">'+sec.sub+'</div></div></div>'+
+      '<div class="sec-meta">'+
+      '<span class="meta-pill">'+sec.questions.length+' Qs</span>'+
+      '<span class="meta-pill">'+sec.marks+' Marks</span>'+
+      '<span class="meta-pill">'+sec.type.toUpperCase()+'</span></div>'+
+      '<div class="start-arrow">&#x2192;</div></div>';
+  });
+}
+
+function goHome(){
+  document.getElementById('home-screen').style.display='block';
+  document.getElementById('quiz-screen').style.display='none';
+  activeSection=null; state={};
+}
+
+function startSection(secId){
+  activeSection=SECTIONS.find(s=>s.id===secId);
+  state={};
+  document.getElementById('home-screen').style.display='none';
+  document.getElementById('quiz-screen').style.display='block';
+  document.getElementById('result-panel').classList.remove('show');
+  document.getElementById('result-panel').style.display='none';
+  document.getElementById('qh-title').textContent=activeSection.title;
+  document.getElementById('active-sec-icon').innerHTML=activeSection.icon;
+  document.getElementById('active-sec-title').textContent=activeSection.title;
+  document.getElementById('active-sec-sub').textContent=activeSection.questions.length+' questions | '+activeSection.marks+' marks';
+  document.getElementById('qh-score').textContent='0';
+  document.getElementById('qh-answered').textContent='0 answered';
+  document.getElementById('prog-fill').style.width='0%';
+  const container=document.getElementById('q-container');
+  container.innerHTML='';
+  activeSection.questions.forEach((q,qi)=>{
+    const key=secId+'_'+qi;
+    state[key]={answered:false,correct:false,qi,userAnswer:'Not answered'};
+    if(activeSection.type==='fib') container.innerHTML+=buildFIB(q,qi+1,key);
+    else if(activeSection.type==='tf') container.innerHTML+=buildTF(q,qi+1,key);
+    else container.innerHTML+=buildMCQ(q,qi+1,key);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildMCQ(q,gn,key){
+  const opts=q.opts.map((o,i)=>
+    '<button class="opt-btn" id="'+key+'_o'+i+'" onclick="pickMCQ(\''+key+'\','+i+')">'+
+    '<span class="opt-label">'+LABELS[i]+'</span>'+o+'</button>').join('');
+  return '<div class="q-card" id="card_'+key+'"><div class="q-num">Q.'+gn+'</div>'+
+    '<div class="q-text">'+q.q+'</div><div class="options">'+opts+'</div>'+
+    '<div class="feedback-tag" id="fb_'+key+'" style="display:none"></div></div>';
+}
+
+function buildFIB(q,gn,key){
+  return '<div class="q-card" id="card_'+key+'"><div class="q-num">Q.'+gn+'</div>'+
+    '<div class="q-text">'+q.q+'</div><div class="fib-wrap">'+
+    '<input class="fib-input" id="fib_'+key+'" type="text" placeholder="Type your answer..." onkeydown="if(event.key===\'Enter\')checkFIB(\''+key+'\')"/>'+
+    '<button class="check-btn" id="cbtn_'+key+'" onclick="checkFIB(\''+key+'\')">Check</button></div>'+
+    '<div class="fib-hint" id="hint_'+key+'">'+q.hint+'</div>'+
+    '<div class="feedback-tag" id="fb_'+key+'" style="display:none"></div></div>';
+}
+
+function buildTF(q,gn,key){
+  return '<div class="q-card" id="card_'+key+'"><div class="q-num">Q.'+gn+'</div>'+
+    '<div class="q-text">'+q.q+'</div><div class="tf-wrap">'+
+    '<button class="tf-btn" id="'+key+'_tft" onclick="pickTF(\''+key+'\',true)">&#x2714; TRUE</button>'+
+    '<button class="tf-btn" id="'+key+'_tff" onclick="pickTF(\''+key+'\',false)">&#x2718; FALSE</button></div>'+
+    '<div class="feedback-tag" id="fb_'+key+'" style="display:none"></div></div>';
+}
+
+function pickMCQ(key,chosen){
+  if(state[key].answered) return;
+  const qi=state[key].qi;
+  const q=activeSection.questions[qi];
+  const correct=chosen===q.ans;
+  state[key].answered=true; state[key].correct=correct;
+  state[key].userAnswer=LABELS[chosen]+') '+q.opts[chosen];
+  state[key].correctAnswer=LABELS[q.ans]+') '+q.opts[q.ans];
+  LABELS.forEach((_,i)=>{
+    const btn=document.getElementById(key+'_o'+i); btn.disabled=true;
+    if(i===q.ans) btn.classList.add('correct-ans');
+    else if(i===chosen&&!correct) btn.classList.add('wrong-ans');
+  });
+  showFB(key,correct); updateLive();
+}
+
+function checkFIB(key){
+  if(state[key].answered) return;
+  const qi=state[key].qi;
+  const q=activeSection.questions[qi];
+  const val=document.getElementById('fib_'+key).value.trim().toLowerCase();
+  const correct=q.ans.some(a=>val===a||val.includes(a));
+  state[key].answered=true; state[key].correct=correct;
+  state[key].userAnswer=val||'(blank)';
+  state[key].correctAnswer=q.ans[0];
+  const inp=document.getElementById('fib_'+key);
+  inp.disabled=true; inp.classList.add(correct?'correct-input':'wrong-input');
+  const cb=document.getElementById('cbtn_'+key); if(cb) cb.disabled=true;
+  if(!correct) document.getElementById('hint_'+key).classList.add('show');
+  showFB(key,correct); updateLive();
+}
+
+function pickTF(key,chosen){
+  if(state[key].answered) return;
+  const qi=state[key].qi;
+  const q=activeSection.questions[qi];
+  const correct=chosen===q.ans;
+  state[key].answered=true; state[key].correct=correct;
+  state[key].userAnswer=chosen?'True':'False';
+  state[key].correctAnswer=q.ans?'True':'False';
+  const tft=document.getElementById(key+'_tft');
+  const tff=document.getElementById(key+'_tff');
+  tft.disabled=true; tff.disabled=true;
+  if(q.ans===true) tft.classList.add('correct-ans'); else tff.classList.add('correct-ans');
+  if(!correct){if(chosen===true) tft.classList.add('wrong-ans'); else tff.classList.add('wrong-ans');}
+  showFB(key,correct); updateLive();
+}
+
+function showFB(key,correct){
+  const fb=document.getElementById('fb_'+key);
+  fb.style.display='inline-block';
+  fb.textContent=correct?'Correct!':'Incorrect';
+  fb.className='feedback-tag '+(correct?'ok':'no');
+  document.getElementById('card_'+key).classList.add('answered',correct?'correct':'wrong');
+}
+
+function updateLive(){
+  let score=0,answered=0;
+  Object.values(state).forEach(s=>{if(s.answered){answered++;if(s.correct)score++;}});
+  const total=activeSection.questions.length;
+  document.getElementById('qh-score').textContent=score;
+  document.getElementById('qh-answered').textContent=answered+' / '+total+' answered';
+  document.getElementById('prog-fill').style.width=((answered/total)*100)+'%';
+}
+
+function submitSection(){
+  Object.keys(state).forEach(key=>{
+    if(!state[key].answered){const inp=document.getElementById('fib_'+key);if(inp)checkFIB(key);}
+  });
+  let score=0;
+  Object.values(state).forEach(s=>{if(s.correct)score++;});
+  const total=activeSection.questions.length;
+  const pct=(score/total)*100;
+  let grade,emoji,title,gc;
+  if(pct>=90){grade='S — Outstanding';emoji='&#x1F3C6;';title='Outstanding Performance!';gc='grade-s';}
+  else if(pct>=75){grade='A — Excellent';emoji='&#x1F31F;';title='Excellent Work!';gc='grade-a';}
+  else if(pct>=60){grade='B — Good';emoji='&#x1F44D;';title='Good Job!';gc='grade-b';}
+  else if(pct>=40){grade='C — Average';emoji='&#x1F4DA;';title='Keep Practising!';gc='grade-c';}
+  else{grade='F — Needs Improvement';emoji='&#x1F4AA;';title='Try Again!';gc='grade-f';}
+  document.getElementById('res-emoji').innerHTML=emoji;
+  document.getElementById('res-title').textContent=title;
+  document.getElementById('res-score').innerHTML=score+' <span>/ '+total+'</span>';
+  const ge=document.getElementById('res-grade');
+  ge.textContent=grade; ge.className='result-grade '+gc;
+  const wrongList=[];
+  Object.keys(state).forEach(key=>{
+    const s=state[key];
+    if(s.answered&&!s.correct) wrongList.push({q:activeSection.questions[s.qi].q.replace(/<[^>]+>/g,''),ua:s.userAnswer,ca:s.correctAnswer});
+  });
+  let wlHtml='';
+  if(wrongList.length===0){
+    wlHtml='<div style="color:#48c774;font-weight:700;font-size:14px;text-align:center;padding:10px 0;">&#x1F389; Perfect Score! All answers correct!</div>';
+  } else {
+    wlHtml='<h3>&#x274C; Questions to Review</h3>';
+    wrongList.forEach((w,i)=>{
+      wlHtml+='<div class="wrong-item"><div class="wi-q">'+(i+1)+'. '+w.q+'</div>'+
+        '<div style="font-size:11px;color:#ff9999;margin-bottom:3px;">Your answer: '+w.ua+'</div>'+
+        '<div class="wi-ans">&#x2713; Correct: '+w.ca+'</div></div>';
+    });
+  }
+  document.getElementById('wrong-list').innerHTML=wlHtml;
+  const panel=document.getElementById('result-panel');
+  panel.style.display='block'; panel.classList.add('show');
+  panel.scrollIntoView({behavior:'smooth',block:'center'});
+  if(pct>=60) launchConfetti();
+  window._lastResult={score,total,pct:Math.round(pct),grade};
+}
+
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+  const colors=['#C9A227','#f0c84a','#48c774','#ff6363','#6495ed','#ff69b4','#00d1b2','#ffffff'];
+  const P=Array.from({length:220},()=>({
+    x:Math.random()*canvas.width,y:Math.random()*canvas.height-canvas.height,
+    r:Math.random()*7+3,d:Math.random()*180+10,
+    c:colors[Math.floor(Math.random()*colors.length)],
+    ta:0,ti:Math.random()*0.07+0.05,sh:Math.random()>0.5?'circle':'rect'
+  }));
+  let angle=0,frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height); angle+=0.01;
+    P.forEach(p=>{
+      p.ta+=p.ti; p.y+=(Math.cos(angle+p.d)+2+p.r/5); p.x+=Math.sin(angle);
+      const tilt=Math.sin(p.ta)*15;
+      ctx.fillStyle=p.c; ctx.beginPath();
+      if(p.sh==='circle'){ctx.arc(p.x,p.y,p.r,0,2*Math.PI);}
+      else{ctx.rect(p.x+tilt,p.y,p.r*2,p.r*2);}
+      ctx.closePath(); ctx.fill();
+      if(p.y>canvas.height){p.x=Math.random()*canvas.width;p.y=-20;}
+    });
+    frame++; if(frame<360) requestAnimationFrame(draw); else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+// ═══════════════════════════════════════
+// DETAILED PDF
+// ═══════════════════════════════════════
+function downloadPDF(){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({unit:'mm',format:'a4'});
+  const W=210,M=14,CW=W-M*2;
+  const navy=[27,42,74],gold=[201,162,39],white=[255,255,255];
+  const green=[34,153,84],red=[192,57,43],lightgray=[245,247,250],gray=[220,225,235];
+  const r=window._lastResult;
+  const name=document.getElementById('stu-name').value||'N/A';
+  const school=document.getElementById('stu-school').value||'N/A';
+  const cls=document.getElementById('stu-class').value||'VIII';
+  const roll=document.getElementById('stu-roll').value||'N/A';
+  const secTitle=activeSection.title;
+  const now=new Date();
+  const ds=now.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+  const ts=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+
+  // ── PAGE 1: HEADER ──
+  doc.setFillColor(...navy); doc.rect(0,0,210,44,'F');
+  doc.setFillColor(...gold); doc.rect(0,44,210,2.5,'F');
+  doc.setTextColor(...gold); doc.setFont('helvetica','bold'); doc.setFontSize(16);
+  doc.text('VIII English — Unit 1: The Nose Jewel',W/2,13,{align:'center'});
+  doc.setFontSize(11); doc.setTextColor(...white);
+  doc.text(secTitle+' — Slip Test Report',W/2,22,{align:'center'});
+  doc.setFontSize(8); doc.setTextColor(180,200,220);
+  doc.text('English Teachers Hub - Theni  |  T.S. Ramachandran, ELT, GHSS Erasakkanayakanur',W/2,31,{align:'center'});
+  doc.text('Date: '+ds+'  |  Time: '+ts,W/2,38,{align:'center'});
+
+  let y=54;
+
+  // ── STUDENT INFO BOX ──
+  doc.setFillColor(235,240,255);
+  doc.roundedRect(M,y,CW,36,3,3,'F');
+  doc.setDrawColor(...gold); doc.setLineWidth(0.6);
+  doc.roundedRect(M,y,CW,36,3,3,'S');
+
+  // Left column
+  doc.setFontSize(7.5); doc.setTextColor(100,110,130); doc.setFont('helvetica','normal');
+  doc.text('STUDENT NAME',M+4,y+8);
+  doc.text('SCHOOL NAME',M+4,y+22);
+  doc.setFontSize(10); doc.setTextColor(...navy); doc.setFont('helvetica','bold');
+  doc.text(name,M+4,y+15);
+  const schoolText=school.length>38?school.slice(0,38)+'...':school;
+  doc.text(schoolText,M+4,y+29);
+
+  // Right column
+  const rx=M+CW*0.52;
+  doc.setFontSize(7.5); doc.setTextColor(100,110,130); doc.setFont('helvetica','normal');
+  doc.text('CLASS / SECTION',rx,y+8);
+  doc.text('ROLL NO.',rx+50,y+8);
+  doc.text('SECTION ATTEMPTED',rx,y+22);
+  doc.setFontSize(10); doc.setTextColor(...navy); doc.setFont('helvetica','bold');
+  doc.text(cls,rx,y+15);
+  doc.text(roll,rx+50,y+15);
+  doc.setFontSize(8);
+  const shortTitle=secTitle.length>30?secTitle.slice(0,30)+'...':secTitle;
+  doc.text(shortTitle,rx,y+29);
+
+  y+=44;
+
+  // ── SCORE SUMMARY BOX ──
+  doc.setFillColor(...navy);
+  doc.roundedRect(M,y,CW,38,4,4,'F');
+
+  // Score circle area
+  doc.setTextColor(...gold); doc.setFont('helvetica','bold'); doc.setFontSize(8);
+  doc.text('TOTAL SCORE',M+8,y+9);
+  doc.setFontSize(30); doc.text(''+r.score,M+8,y+27);
+  doc.setFontSize(13); doc.setTextColor(160,190,220);
+  doc.text('/ '+r.total,M+8+doc.getTextWidth(''+r.score)+3,y+27);
+
+  // Divider
+  doc.setDrawColor(60,80,110); doc.setLineWidth(0.5);
+  doc.line(M+55,y+6,M+55,y+32);
+
+  // Stats
+  const sx=M+62;
+  doc.setFontSize(8); doc.setTextColor(160,190,220); doc.setFont('helvetica','normal');
+  doc.text('PERCENTAGE',sx,y+10);
+  doc.text('GRADE',sx+45,y+10);
+  doc.text('WRONG',sx+80,y+10);
+  doc.setFontSize(15); doc.setFont('helvetica','bold');
+  const pctCol=r.pct>=75?[80,220,140]:r.pct>=50?[240,190,80]:[255,120,100];
+  doc.setTextColor(...pctCol);
+  doc.text(r.pct+'%',sx,y+22);
+  doc.setTextColor(...gold);
+  doc.text(r.grade.split(' ')[0],sx+45,y+22);
+  doc.setTextColor(255,120,100);
+  doc.text(''+(r.total-r.score),sx+80,y+22);
+
+  // Progress bar
+  doc.setFillColor(40,60,90);
+  doc.roundedRect(M+8,y+30,CW-16,5,2,2,'F');
+  const bw=Math.max(4,(CW-16)*(r.score/r.total));
+  const bc=r.pct>=75?[80,200,120]:r.pct>=50?[220,170,50]:[200,70,70];
+  doc.setFillColor(...bc);
+  doc.roundedRect(M+8,y+30,bw,5,2,2,'F');
+
+  y+=46;
+
+  // ── DETAILED QUESTION TABLE ──
+  doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...navy);
+  doc.text('Detailed Answer Report',M,y+1);
+  doc.setDrawColor(...gold); doc.setLineWidth(0.4);
+  doc.line(M,y+3,M+CW,y+3);
+  y+=8;
+
+  // Table header
+  const colW=[10,68,38,38,14];
+  const colX=[M+1,M+12,M+82,M+122,M+162];
+  const hdrs=['Q','Question','Student Answer','Correct Answer','Mark'];
+
+  doc.setFillColor(...navy);
+  doc.rect(M,y,CW,8,'F');
+  doc.setTextColor(...gold); doc.setFont('helvetica','bold'); doc.setFontSize(7.5);
+  hdrs.forEach((h,i)=>{ doc.text(h,colX[i],y+5.5); });
+  y+=8;
+
+  // Table rows
+  const keys=Object.keys(state);
+  keys.forEach((key,idx)=>{
+    const s=state[key];
+    const q=activeSection.questions[s.qi];
+    const qText=q.q.replace(/<[^>]+>/g,'');
+    const isCorrect=s.correct;
+    const rowH=10;
+
+    // Check page overflow
+    if(y+rowH>280){ addPageFooter(doc,navy,gold,W,M); doc.addPage(); y=18; addTableContinuedHeader(doc,navy,gold,CW,M,colW,colX,hdrs,y); y+=8; }
+
+    // Row background
+    const bgCol=isCorrect?[240,255,245]:idx%2===0?[248,249,255]:[241,243,252];
+    doc.setFillColor(...bgCol);
+    doc.rect(M,y,CW,rowH,'F');
+
+    // Left border accent
+    doc.setFillColor(...(isCorrect?green:red));
+    doc.rect(M,y,2,rowH,'F');
+
+    // Q number
+    doc.setFont('helvetica','bold'); doc.setFontSize(7.5);
+    doc.setTextColor(...navy);
+    doc.text(''+(idx+1),colX[0]+2,y+6.5);
+
+    // Question text (truncate if long)
+    doc.setFont('helvetica','normal'); doc.setFontSize(7);
+    doc.setTextColor(40,50,80);
+    const qt=qText.length>52?qText.slice(0,52)+'...':qText;
+    doc.text(qt,colX[1],y+6.5);
+
+    // Student answer
+    const ua=s.userAnswer||'Not answered';
+    const uaT=ua.length>26?ua.slice(0,26)+'...':ua;
+    doc.setFont('helvetica','normal'); doc.setFontSize(7);
+    doc.setTextColor(isCorrect?34:180,isCorrect?120:50,isCorrect?60:50);
+    doc.text(uaT,colX[2],y+6.5);
+
+    // Correct answer
+    const ca=s.correctAnswer||'-';
+    const caT=ca.length>26?ca.slice(0,26)+'...':ca;
+    doc.setTextColor(...green);
+    doc.text(caT,colX[3],y+6.5);
+
+    // Mark tick/cross
+    doc.setFont('helvetica','bold'); doc.setFontSize(9);
+    doc.setTextColor(...(isCorrect?green:red));
+    doc.text(isCorrect?'1':'0',colX[4]+2,y+6.5);
+
+    // Row border
+    doc.setDrawColor(...gray); doc.setLineWidth(0.15);
+    doc.rect(M,y,CW,rowH,'S');
+    y+=rowH;
+  });
+
+  // Total row
+  if(y+10>280){ addPageFooter(doc,navy,gold,W,M); doc.addPage(); y=18; }
+  doc.setFillColor(...navy); doc.rect(M,y,CW,10,'F');
+  doc.setTextColor(...gold); doc.setFont('helvetica','bold'); doc.setFontSize(8.5);
+  doc.text('TOTAL',colX[1],y+6.5);
+  doc.setTextColor(...white);
+  doc.text(r.score+' correct  |  '+(r.total-r.score)+' incorrect',colX[2],y+6.5);
+  doc.setTextColor(...gold);
+  doc.text(''+r.score+' / '+r.total,colX[4]-2,y+6.5);
+  y+=16;
+
+  // ── PERFORMANCE REMARK ──
+  if(y+18>280){ addPageFooter(doc,navy,gold,W,M); doc.addPage(); y=18; }
+  const remarks={
+    'S':'Outstanding! Excellent command over this section. Keep it up!',
+    'A':'Excellent performance! A few more revisions will make it perfect.',
+    'B':'Good work! Review the incorrect answers and practise more.',
+    'C':'Average. Focus on the topics you got wrong and revise regularly.',
+    'F':'Needs improvement. Please revise the section and attempt again.'
+  };
+  const remarkKey=r.grade.split(' ')[0].replace('—','').trim();
+  const remark=remarks[remarkKey]||'Keep working hard!';
+  doc.setFillColor(235,240,255);
+  doc.roundedRect(M,y,CW,16,3,3,'F');
+  doc.setDrawColor(...gold); doc.setLineWidth(0.4);
+  doc.roundedRect(M,y,CW,16,3,3,'S');
+  doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(...navy);
+  doc.text('Teacher Remark:',M+4,y+7);
+  doc.setFont('helvetica','normal'); doc.setTextColor(50,70,120);
+  doc.text(remark,M+4,y+13);
+
+  // ── FOOTER ALL PAGES ──
+  addPageFooter(doc,navy,gold,W,M);
+
+  const safe=(name.replace(/[^a-zA-Z0-9]/g,'_')||'Student');
+  doc.save('VIII_English_'+activeSection.id.toUpperCase()+'_'+safe+'.pdf');
+}
+
+function addPageFooter(doc,navy,gold,W,M){
+  const pages=doc.internal.getNumberOfPages();
+  for(let p=1;p<=pages;p++){
+    doc.setPage(p);
+    doc.setFillColor(...navy); doc.rect(0,287,210,10,'F');
+    doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(...gold);
+    doc.text('English Teachers Hub - Theni  |  T.S. Ramachandran, ELT, GHSS Erasakkanayakanur, Theni District',W/2,293,{align:'center'});
+    doc.setTextColor(150,170,200);
+    doc.text('Page '+p+' of '+pages,W-M,293,{align:'right'});
+  }
+}
+
+function addTableContinuedHeader(doc,navy,gold,CW,M,colW,colX,hdrs,y){
+  doc.setFillColor(...navy); doc.rect(M,y,CW,8,'F');
+  doc.setTextColor(...gold); doc.setFont('helvetica','bold'); doc.setFontSize(7.5);
+  hdrs.forEach((h,i)=>{ doc.text(h,colX[i],y+5.5); });
+}
+
+buildHome();
+</script>
+</body>
+</html>

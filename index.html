@@ -148,6 +148,7 @@ body{font-family:'Nunito',sans-serif;background:#0d1b2e;color:#f0e8d0;min-height
       <input type="text" id="stu-school" placeholder="School Name" />
       <input type="text" id="stu-class" placeholder="Class &amp; Section" value="VIII" />
       <input type="text" id="stu-roll" placeholder="Roll No." />
+      <input type="text" id="stu-date" placeholder="Date (e.g. 26-06-2026)" />
     </div>
   </div>
   <div class="quiz-wrap">
@@ -507,23 +508,20 @@ function downloadPDF(){
   const school=document.getElementById('stu-school').value||'N/A';
   const cls=document.getElementById('stu-class').value||'VIII';
   const roll=document.getElementById('stu-roll').value||'N/A';
+  const testDate=document.getElementById('stu-date').value||'___________';
   const secTitle=activeSection.title;
-  const now=new Date();
-  const ds=now.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
-  const ts=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
 
   // ── PAGE 1: HEADER ──
-  doc.setFillColor(...navy); doc.rect(0,0,210,44,'F');
-  doc.setFillColor(...gold); doc.rect(0,44,210,2.5,'F');
+  doc.setFillColor(...navy); doc.rect(0,0,210,40,'F');
+  doc.setFillColor(...gold); doc.rect(0,40,210,2.5,'F');
   doc.setTextColor(...gold); doc.setFont('helvetica','bold'); doc.setFontSize(16);
   doc.text('VIII English — Unit 1: The Nose Jewel',W/2,13,{align:'center'});
   doc.setFontSize(11); doc.setTextColor(...white);
   doc.text(secTitle+' — Slip Test Report',W/2,22,{align:'center'});
   doc.setFontSize(8); doc.setTextColor(180,200,220);
-  doc.text('English Teachers Hub - Theni  |  T.S. Ramachandran, ELT, GHSS Erasakkanayakanur',W/2,31,{align:'center'});
-  doc.text('Date: '+ds+'  |  Time: '+ts,W/2,38,{align:'center'});
+  doc.text('English Teachers Hub - Theni  |  T.S. Ramachandran, ELT, GHSS Erasakkanayakanur',W/2,34,{align:'center'});
 
-  let y=54;
+  let y=50;
 
   // ── STUDENT INFO BOX ──
   doc.setFillColor(235,240,255);
@@ -545,13 +543,15 @@ function downloadPDF(){
   doc.setFontSize(7.5); doc.setTextColor(100,110,130); doc.setFont('helvetica','normal');
   doc.text('CLASS / SECTION',rx,y+8);
   doc.text('ROLL NO.',rx+50,y+8);
-  doc.text('SECTION ATTEMPTED',rx,y+22);
+  doc.text('DATE OF TEST',rx,y+22);
+  doc.text('SECTION',rx+50,y+22);
   doc.setFontSize(10); doc.setTextColor(...navy); doc.setFont('helvetica','bold');
   doc.text(cls,rx,y+15);
   doc.text(roll,rx+50,y+15);
   doc.setFontSize(8);
-  const shortTitle=secTitle.length>30?secTitle.slice(0,30)+'...':secTitle;
-  doc.text(shortTitle,rx,y+29);
+  doc.text(testDate,rx,y+29);
+  const shortTitle=secTitle.length>22?secTitle.slice(0,22)+'...':secTitle;
+  doc.text(shortTitle,rx+50,y+29);
 
   y+=44;
 
